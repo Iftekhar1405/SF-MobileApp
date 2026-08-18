@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { authCardEnter } from '@/components/auth/authAnimations';
 import { AuthGlassCard } from '@/components/auth/AuthGlassCard';
-import { AuthPasswordInput } from '@/components/auth/AuthPasswordInput';
 import { AuthTextInput } from '@/components/auth/AuthTextInput';
+import { PinBoxInput } from '@/components/auth/PinBoxInput';
 import { useAuthScrollOnFocus } from '@/components/auth/AuthScrollContext';
 import { Button } from '@/components/ui/Button';
 import { SPACING } from '@/constants/theme';
@@ -74,17 +74,12 @@ export function AuthSignUpForm({
             control={control}
             name="password"
             render={({ field, fieldState }) => (
-              <AuthPasswordInput
+              <PinBoxInput
                 label="PIN"
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
                 onFocus={scrollForPassword}
-                placeholder="6-digit PIN"
-                keyboardType="number-pad"
-                maxLength={6}
-                autoComplete="password-new"
-                textContentType="newPassword"
                 error={fieldState.error?.message}
               />
             )}
@@ -94,17 +89,12 @@ export function AuthSignUpForm({
             control={control}
             name="confirmPassword"
             render={({ field, fieldState }) => (
-              <AuthPasswordInput
+              <PinBoxInput
                 label="Confirm PIN"
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
                 onFocus={scrollForConfirm}
-                placeholder="Re-enter 6-digit PIN"
-                keyboardType="number-pad"
-                maxLength={6}
-                autoComplete="password-new"
-                textContentType="newPassword"
                 error={fieldState.error?.message}
               />
             )}

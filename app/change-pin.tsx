@@ -13,8 +13,8 @@ import {
 import { AuthBrandHeader } from '@/components/auth/AuthBrandHeader';
 import { AuthErrorBanner } from '@/components/auth/AuthErrorBanner';
 import { AuthGlassCard } from '@/components/auth/AuthGlassCard';
-import { AuthPasswordInput } from '@/components/auth/AuthPasswordInput';
 import { AuthScreenShell } from '@/components/auth/AuthScreenShell';
+import { PinBoxInput } from '@/components/auth/PinBoxInput';
 import { useAuthScrollOnFocus } from '@/components/auth/AuthScrollContext';
 import { authFormStyles as styles } from '@/components/auth/authFormStyles';
 import { Button } from '@/components/ui/Button';
@@ -78,16 +78,11 @@ export default function ChangePinScreen() {
               control={control}
               name="currentPin"
               render={({ field, fieldState }) => (
-                <AuthPasswordInput
+                <PinBoxInput
                   label="Current PIN"
                   value={field.value}
                   onChangeText={field.onChange}
                   onBlur={field.onBlur}
-                  placeholder="Your current 6-digit PIN"
-                  keyboardType="number-pad"
-                  maxLength={6}
-                  autoComplete="password"
-                  textContentType="password"
                   error={fieldState.error?.message}
                 />
               )}
@@ -97,17 +92,12 @@ export default function ChangePinScreen() {
               control={control}
               name="newPin"
               render={({ field, fieldState }) => (
-                <AuthPasswordInput
+                <PinBoxInput
                   label="New PIN"
                   value={field.value}
                   onChangeText={field.onChange}
                   onBlur={field.onBlur}
                   onFocus={scrollForNew}
-                  placeholder="New 6-digit PIN"
-                  keyboardType="number-pad"
-                  maxLength={6}
-                  autoComplete="password-new"
-                  textContentType="newPassword"
                   error={fieldState.error?.message}
                 />
               )}
@@ -117,17 +107,12 @@ export default function ChangePinScreen() {
               control={control}
               name="confirmPin"
               render={({ field, fieldState }) => (
-                <AuthPasswordInput
+                <PinBoxInput
                   label="Confirm new PIN"
                   value={field.value}
                   onChangeText={field.onChange}
                   onBlur={field.onBlur}
                   onFocus={scrollForConfirm}
-                  placeholder="Re-enter new 6-digit PIN"
-                  keyboardType="number-pad"
-                  maxLength={6}
-                  autoComplete="password-new"
-                  textContentType="newPassword"
                   error={fieldState.error?.message}
                 />
               )}

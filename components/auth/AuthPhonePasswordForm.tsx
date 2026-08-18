@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { authCardEnter } from '@/components/auth/authAnimations';
 import { AuthGlassCard } from '@/components/auth/AuthGlassCard';
-import { AuthPasswordInput } from '@/components/auth/AuthPasswordInput';
 import { AuthTextInput } from '@/components/auth/AuthTextInput';
+import { PinBoxInput } from '@/components/auth/PinBoxInput';
 import { useAuthScrollOnFocus } from '@/components/auth/AuthScrollContext';
 import { Button } from '@/components/ui/Button';
 import { SPACING } from '@/constants/theme';
@@ -56,17 +56,12 @@ export function AuthPhonePasswordForm<T extends FieldValues>({
             control={control}
             name={passwordName}
             render={({ field, fieldState }) => (
-              <AuthPasswordInput
+              <PinBoxInput
                 label="PIN"
                 value={field.value as string}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
                 onFocus={scrollForPassword}
-                placeholder="6-digit PIN"
-                keyboardType="number-pad"
-                maxLength={6}
-                autoComplete="password"
-                textContentType="password"
                 error={fieldState.error?.message}
               />
             )}
