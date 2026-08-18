@@ -57,11 +57,14 @@ export function AuthPhonePasswordForm<T extends FieldValues>({
             name={passwordName}
             render={({ field, fieldState }) => (
               <AuthPasswordInput
-                label="Password"
+                label="PIN"
                 value={field.value as string}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
                 onFocus={scrollForPassword}
+                placeholder="6-digit PIN"
+                keyboardType="number-pad"
+                maxLength={6}
                 autoComplete="password"
                 textContentType="password"
                 error={fieldState.error?.message}

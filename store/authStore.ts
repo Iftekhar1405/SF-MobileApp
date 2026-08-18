@@ -16,7 +16,7 @@ type AuthState = {
   userToken: UserToken | null;
   hydrated: boolean;
   loadFromStorage: () => Promise<void>;
-  login: (identifier: string, password: string) => Promise<void>;
+  login: (identifier: string, pin: string) => Promise<void>;
   logout: () => Promise<void>;
 };
 
@@ -39,8 +39,8 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ token, userToken, hydrated: true });
   },
 
-  login: async (identifier: string, password: string) => {
-    const res = await loginRequest({ identifier, password });
+  login: async (identifier: string, pin: string) => {
+    const res = await loginRequest({ identifier, pin });
     await setAuthToken(res.token);
     await AsyncStorage.setItem(USER_TOKEN_KEY, JSON.stringify(res.userToken));
     set({ token: res.token, userToken: res.userToken });

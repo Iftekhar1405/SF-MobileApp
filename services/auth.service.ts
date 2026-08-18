@@ -1,6 +1,6 @@
 import { api } from './api';
 
-export type LoginBody = { identifier: string; password: string };
+export type LoginBody = { identifier: string; pin: string };
 
 export type LoginResponse = {
   token: string;
@@ -9,7 +9,7 @@ export type LoginResponse = {
 
 export type RegisterBody = {
   phone: string;
-  password: string;
+  pin: string;
   name?: string;
   shopName?: string;
   address?: string;

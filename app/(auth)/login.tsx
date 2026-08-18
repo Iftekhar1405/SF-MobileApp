@@ -23,7 +23,7 @@ const schema = z.object({
     .string()
     .min(10, 'Enter a valid mobile number')
     .refine(isValidIndianPhone, 'Enter a valid 10-digit Indian mobile'),
-  password: z.string().min(1, 'Password required'),
+  password: z.string().regex(/^\d{6}$/, 'Enter your 6-digit PIN'),
 });
 
 type Form = z.infer<typeof schema>;
