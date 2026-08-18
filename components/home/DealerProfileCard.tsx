@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import {
   Pressable,
@@ -36,6 +36,7 @@ type Props = {
 export function DealerProfileCard({ profile }: Props) {
   const complete = isProfileComplete(profile);
   const [editing, setEditing] = useState(!complete);
+  const initializedRef = useRef(false);
   const updateMut = useUpdateProfile();
   const [err, setErr] = useState<string | null>(null);
 
@@ -55,7 +56,14 @@ export function DealerProfileCard({ profile }: Props) {
         shopName: profile.shopName ?? '',
         address: profile.address ?? '',
       });
-      if (!isProfileComplete(profile)) setEditing(true);
+      // On the first load of a resolved profile, decide edit vs summary from
+      // completeness. `editing` initializes to true while `profile` is still
+      // null (loading), so a complete profile that arrives afterwards must be
+      // flipped back to the summary view here — otherwise the form stays open.
+      if (!initializedRef.current) {
+        initializedRef.current = true;
+        setEditing(!isProfileComplete(profile));
+      }
     }
   }, [profile, reset]);
 
