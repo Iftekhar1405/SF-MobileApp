@@ -26,11 +26,11 @@ const schema = z
       .string()
       .min(10, 'Enter a valid mobile number')
       .refine(isValidIndianPhone, 'Enter a valid 10-digit Indian mobile'),
-    password: z.string().min(6, 'Password must be at least 6 characters'),
-    confirmPassword: z.string().min(1, 'Confirm your password'),
+    password: z.string().regex(/^\d{6}$/, 'Enter a 6-digit PIN'),
+    confirmPassword: z.string().regex(/^\d{6}$/, 'Enter a 6-digit PIN'),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
+    message: 'PINs do not match',
     path: ['confirmPassword'],
   });
 
@@ -57,7 +57,7 @@ export default function SignUpScreen() {
     try {
       await registerRequest({
         phone,
-        password: values.password,
+        pin: values.password,
         name: values.name.trim(),
       });
       await login(phone, values.password);

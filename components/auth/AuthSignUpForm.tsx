@@ -75,12 +75,14 @@ export function AuthSignUpForm({
             name="password"
             render={({ field, fieldState }) => (
               <AuthPasswordInput
-                label="Password"
+                label="PIN"
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
                 onFocus={scrollForPassword}
-                placeholder="At least 6 characters"
+                placeholder="6-digit PIN"
+                keyboardType="number-pad"
+                maxLength={6}
                 autoComplete="password-new"
                 textContentType="newPassword"
                 error={fieldState.error?.message}
@@ -93,12 +95,14 @@ export function AuthSignUpForm({
             name="confirmPassword"
             render={({ field, fieldState }) => (
               <AuthPasswordInput
-                label="Confirm password"
+                label="Confirm PIN"
                 value={field.value}
                 onChangeText={field.onChange}
                 onBlur={field.onBlur}
                 onFocus={scrollForConfirm}
-                placeholder="Re-enter password"
+                placeholder="Re-enter 6-digit PIN"
+                keyboardType="number-pad"
+                maxLength={6}
                 autoComplete="password-new"
                 textContentType="newPassword"
                 error={fieldState.error?.message}
