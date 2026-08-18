@@ -31,3 +31,14 @@ export async function registerRequest(
   const { data } = await api.post<RegisterResponse>('/auth/register', body);
   return data;
 }
+
+export type ChangePinBody = { currentPin: string; newPin: string };
+
+export type ChangePinResponse = { msg: string };
+
+export async function changePinRequest(
+  body: ChangePinBody
+): Promise<ChangePinResponse> {
+  const { data } = await api.patch<ChangePinResponse>('/auth/change-pin', body);
+  return data;
+}

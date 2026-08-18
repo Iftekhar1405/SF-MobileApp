@@ -74,7 +74,9 @@ export function ProfileDrawer({ visible, onClose, user }: Props) {
 
   if (!mounted) return null;
 
-  const navigate = (href: '/(tabs)/home' | '/(tabs)/shop' | '/(tabs)/payment') => {
+  const navigate = (
+    href: '/(tabs)/home' | '/(tabs)/shop' | '/(tabs)/payment' | '/change-pin'
+  ) => {
     onClose();
     router.push(href);
   };
@@ -132,6 +134,10 @@ export function ProfileDrawer({ visible, onClose, user }: Props) {
           <Pressable style={styles.link} onPress={() => navigate('/(tabs)/payment')}>
             <Ionicons name="wallet-outline" size={20} color={colors.primary} />
             <Text style={styles.linkText}>Orders & payment</Text>
+          </Pressable>
+          <Pressable style={styles.link} onPress={() => navigate('/change-pin')}>
+            <Ionicons name="key-outline" size={20} color={colors.primary} />
+            <Text style={styles.linkText}>Change PIN</Text>
           </Pressable>
 
           <View style={styles.spacer} />

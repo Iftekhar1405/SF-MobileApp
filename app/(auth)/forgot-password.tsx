@@ -19,8 +19,8 @@ export default function ForgotPasswordScreen() {
         <AuthGlassCard>
           <Text style={styles.title}>Forgot password</Text>
           <Text style={styles.copy}>
-            OTP reset is not enabled on the API yet. Please contact support or use
-            the web portal.
+            Please contact admin to reset your PIN. Your PIN will be reset to a
+            temporary value you can change after signing in.
           </Text>
         </AuthGlassCard>
       </Animated.View>
