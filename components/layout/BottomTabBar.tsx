@@ -13,7 +13,7 @@ const tabs = [
   },
   { name: 'Shop', path: '/(tabs)/shop', match: (p: string) => p.includes('/shop') },
   {
-    name: 'Payment',
+    name: 'Orders',
     path: '/(tabs)/payment',
     match: (p: string) => p.includes('/payment'),
   },
@@ -42,7 +42,7 @@ export function BottomTabBar() {
                   ? 'home'
                   : t.name === 'Shop'
                     ? 'storefront'
-                    : 'card'
+                    : 'receipt'
               }
               size={22}
               color={color}

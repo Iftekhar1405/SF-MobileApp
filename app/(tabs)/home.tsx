@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
@@ -8,6 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import Toast from 'react-native-toast-message';
 import { ProfileDrawer } from '@/components/layout/ProfileDrawer';
 import { TabScreenHeader } from '@/components/layout/TabScreenHeader';
 import { DealerProfileCard } from '@/components/home/DealerProfileCard';
@@ -21,6 +23,10 @@ import { useCartQuery } from '@/hooks/useCart';
 import { usePromotions } from '@/hooks/usePromotions';
 import { useUserStore } from '@/store/userStore';
 import { cartDisplayQty } from '@/utils/cartLines';
+import {
+  getWhatsAppAdminPhone,
+  openWhatsAppChat,
+} from '@/utils/openWhatsApp';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -46,6 +52,48 @@ export default function HomeScreen() {
     }
   };
 
+  const openSupport = async () => {
+    try {
+      await openWhatsAppChat(
+        getWhatsAppAdminPhone(),
+        'Hello, I need help with my Salim Footwear account.'
+      );
+    } catch {
+      Toast.show({
+        type: 'error',
+        text1: 'Could not open WhatsApp',
+        text2: 'Please try again or call your relationship manager.',
+      });
+    }
+  };
+
+  const quickActions: {
+    label: string;
+    icon: keyof typeof Ionicons.glyphMap;
+    onPress: () => void;
+  }[] = [
+    {
+      label: 'Shop Now',
+      icon: 'storefront-outline',
+      onPress: () => router.push('/(tabs)/shop'),
+    },
+    {
+      label: 'Orders',
+      icon: 'receipt-outline',
+      onPress: () => router.push('/(tabs)/payment'),
+    },
+    {
+      label: 'Cart',
+      icon: 'cart-outline',
+      onPress: () => router.push('/cart'),
+    },
+    {
+      label: 'Support',
+      icon: 'chatbubble-ellipses-outline',
+      onPress: openSupport,
+    },
+  ];
+
   return (
     <View style={styles.screen}>
       <TabScreenHeader
@@ -64,20 +112,15 @@ export default function HomeScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }>
         <DealerProfileCard profile={profile} />
-       
+
         <Text style={styles.sectionLabel}>Quick actions</Text>
         <View style={styles.quickRow}>
-          {[
-            { label: 'Shop Now', icon: '🛒', href: '/(tabs)/shop' },
-            { label: 'Reorder', icon: '🔄', href: '/(tabs)/payment' },
-            { label: 'Orders', icon: '📦', href: '/orders' },
-            { label: 'Support', icon: '💬', href: '/(tabs)/payment' },
-          ].map((q) => (
+          {quickActions.map((q) => (
             <Pressable
               key={q.label}
               style={styles.quickCard}
-              onPress={() => router.push(q.href as '/(tabs)/shop')}>
-              <Text style={{ fontSize: 22 }}>{q.icon}</Text>
+              onPress={q.onPress}>
+              <Ionicons name={q.icon} size={22} color={colors.primary} />
               <Text style={styles.quickLabel}>{q.label}</Text>
             </Pressable>
           ))}

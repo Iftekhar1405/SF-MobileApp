@@ -35,12 +35,11 @@ export default function PaymentScreen() {
 
   const filtered = useMemo(() => {
     const rows = data ?? [];
-    if (tab === 'active') {
-      return rows.filter((o) =>
-        ['pending', 'processing', 'shipped'].includes(o.status)
-      );
-    }
-    return rows.filter((o) => o.status === 'delivered');
+    const isActive = (o: Order) =>
+      ['pending', 'processing', 'shipped'].includes(o.status);
+    // History = everything not active (delivered, cancelled, rejected, …) so
+    // no order silently disappears from both tabs.
+    return rows.filter((o) => (tab === 'active' ? isActive(o) : !isActive(o)));
   }, [data, tab]);
 
   return (
