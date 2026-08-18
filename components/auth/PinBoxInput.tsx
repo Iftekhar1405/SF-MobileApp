@@ -26,9 +26,9 @@ type Props = Pick<
 
 /**
  * Segmented PIN entry: `length` boxes driven by a single hidden number-pad
- * input. Digits are masked with a dot and can be revealed with the eye toggle.
- * Autofill is intentionally disabled — the iOS password/OTP overlay fights the
- * segmented boxes.
+ * input that overlays ONLY the boxes (never the eye toggle, so the toggle is
+ * always tappable). Digits are masked with a dot and revealed with the eye.
+ * Autofill is disabled — the iOS password/OTP overlay fights segmented boxes.
  */
 export function PinBoxInput({
   value,
@@ -50,26 +50,21 @@ export function PinBoxInput({
     onChangeText(text.replace(/\D/g, '').slice(0, length));
   };
 
-  const focus = () => inputRef.current?.focus();
+  const caretIndex = focused ? Math.min(value.length, length - 1) : -1;
 
   return (
     <>
       <Text style={styles.label}>{label}</Text>
       <View style={local.wrap}>
-        <Pressable
-          onPress={focus}
-          style={local.boxes}
-          accessibilityRole="none">
+        <View style={local.boxes}>
           {Array.from({ length }).map((_, i) => {
             const char = value[i];
-            const filled = i < value.length;
-            const isCaret = focused && i === value.length;
             return (
               <View
                 key={i}
                 style={[
                   local.box,
-                  (isCaret || filled) && local.boxActive,
+                  i === caretIndex && local.boxActive,
                   error ? local.boxError : null,
                 ]}>
                 <Text style={local.boxChar}>
@@ -78,7 +73,33 @@ export function PinBoxInput({
               </View>
             );
           })}
-        </Pressable>
+
+          {/* Hidden input overlays only the boxes, so the eye stays tappable. */}
+          <TextInput
+            ref={inputRef}
+            value={value}
+            onChangeText={handleChange}
+            onFocus={(e) => {
+              setFocused(true);
+              onFocus?.(e);
+            }}
+            onBlur={() => {
+              setFocused(false);
+              onBlur?.();
+            }}
+            style={local.hidden}
+            keyboardType="number-pad"
+            maxLength={length}
+            caretHidden
+            autoFocus={autoFocus}
+            onSubmitEditing={onSubmitEditing}
+            returnKeyType={returnKeyType}
+            autoComplete="off"
+            textContentType="none"
+            importantForAutofill="no"
+            accessibilityLabel={label}
+          />
+        </View>
 
         <Pressable
           onPress={() => setReveal((v) => !v)}
@@ -92,31 +113,6 @@ export function PinBoxInput({
             color={colors.mediumGray}
           />
         </Pressable>
-
-        <TextInput
-          ref={inputRef}
-          value={value}
-          onChangeText={handleChange}
-          onFocus={(e) => {
-            setFocused(true);
-            onFocus?.(e);
-          }}
-          onBlur={() => {
-            setFocused(false);
-            onBlur?.();
-          }}
-          style={local.hidden}
-          keyboardType="number-pad"
-          maxLength={length}
-          caretHidden
-          autoFocus={autoFocus}
-          onSubmitEditing={onSubmitEditing}
-          returnKeyType={returnKeyType}
-          autoComplete="off"
-          textContentType="none"
-          importantForAutofill="no"
-          accessibilityLabel={label}
-        />
       </View>
       {error ? <Text style={styles.fieldErr}>{error}</Text> : null}
     </>
@@ -133,6 +129,7 @@ const local = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    position: 'relative',
   },
   box: {
     flex: 1,
@@ -148,6 +145,7 @@ const local = StyleSheet.create({
   },
   boxActive: {
     borderColor: colors.primary,
+    borderWidth: 2,
   },
   boxError: {
     borderColor: colors.error,
@@ -165,11 +163,8 @@ const local = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-    width: '100%',
-    height: '100%',
+    right: 0,
+    bottom: 0,
     opacity: 0,
-    // Touch-transparent: the boxes Pressable focuses the input programmatically,
-    // so the input must not intercept taps meant for the eye toggle.
-    pointerEvents: 'none',
   },
 });
