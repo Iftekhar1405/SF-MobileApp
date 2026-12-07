@@ -13,7 +13,7 @@ type LineItem = CartItem;
 function formatItemSets(itemSet: LineItem['itemSet']): string {
   if (!itemSet?.length) return '';
   return itemSet
-    .map((set) => `    - Size: ${set.size}, Pairs: ${set.lengths}`)
+    .map((set) => `    - Size: ${set.size}`)
     .join('\n');
 }
 
@@ -28,7 +28,7 @@ function formatLineItem(item: LineItem, index: number): string {
   • Brand: ${brand}
   • Article: ${article}${category ? `\n  • Category: ${category}` : ''}
   • Color: ${item.color}
-  • Quantity: ${formatDisplayQty(itemDisplayQty(item))} (${item.quantity} carton(s))${sets ? `\n  • Sizes:\n${sets}` : ''}`;
+  • Quantity: ${item.quantity} × Pair of 6 (${formatDisplayQty(itemDisplayQty(item))})${sets ? `\n  • Sizes:\n${sets}` : ''}`;
 }
 
 function resolveCustomer(order: Order, profile?: User | null) {
@@ -86,7 +86,7 @@ ${itemDetails || '(No items)'}
 
 💰 *Order total:* ${formatCurrencyINR(order.totalPrice)}
 📊 *Total quantity:* ${formatDisplayQty(itemsDisplayQty(items))}
-📦 *Total cartons:* ${order.totalItems}${deliveryBlock}${notesBlock}
+📦 *Total sets:* ${order.totalItems} × Pair of 6${deliveryBlock}${notesBlock}
 
 🆔 *Order ID:* \`${order._id}\`
 

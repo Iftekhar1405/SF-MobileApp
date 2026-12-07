@@ -69,6 +69,21 @@ export async function fetchBrands(): Promise<string[]> {
   return list;
 }
 
+export type BrandShowcaseItem = {
+  brand: string;
+  image?: string;
+  count: number;
+  inStock: number;
+};
+
+/** One entry per brand with product count and newest product photo. */
+export async function fetchBrandShowcase(): Promise<BrandShowcaseItem[]> {
+  const { data } = await api.get<{ brands: BrandShowcaseItem[] }>(
+    '/products/brand-showcase'
+  );
+  return (data.brands ?? []).map((b) => ({ ...b, brand: normalizeBrand(b.brand) }));
+}
+
 export async function searchProductsByArticle(
   article: string
 ): Promise<Product[]> {

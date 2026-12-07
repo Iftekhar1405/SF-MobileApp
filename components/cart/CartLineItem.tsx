@@ -8,6 +8,7 @@ import { mediaUrl } from '@/services/api';
 import type { CartItem, Product } from '@/types/models';
 import { formatCurrencyINR } from '@/utils/formatCurrency';
 import { formatDisplayQty, itemDisplayQty } from '@/utils/cartLines';
+import { SET_LABEL, formatSets, setPrice } from '@/constants/units';
 import {
   cartItemImageUri,
   formatCartItemLine,
@@ -33,8 +34,9 @@ export function CartLineItem({
   readonly = false,
 }: Props) {
   const img = cartItemImageUri(product, item.color);
-  const lineTotal = item.price * item.quantity;
-  const pairsPerCarton = item.itemSet?.[0]?.lengths ?? 0;
+  // item.price from the backend is already the line total (per-pair price x 6 x sets).
+  const lineTotal = item.price;
+  const pairPrice = product?.price ?? 0;
   const displayQty = itemDisplayQty(item);
 
   return (
@@ -49,14 +51,10 @@ export function CartLineItem({
           {formatCartItemLine(product, item)}
         </Text>
         <Text style={styles.meta}>
-          {formatDisplayQty(displayQty)} · {item.quantity} carton
-          {item.quantity === 1 ? '' : 's'}
-          {pairsPerCarton > 0
-            ? ` · ${pairsPerCarton} pairs/carton`
-            : ''}
+          {formatSets(item.quantity)} · {formatDisplayQty(displayQty)}
         </Text>
         <Text style={styles.unitPrice}>
-          {formatCurrencyINR(item.price)} / carton
+          {formatCurrencyINR(pairPrice)} / pair · {formatCurrencyINR(setPrice(pairPrice))} / {SET_LABEL}
         </Text>
         {readonly ? (
           <Text style={[styles.lineTotal, { marginTop: SPACING.sm }]}>
@@ -65,7 +63,7 @@ export function CartLineItem({
         ) : (
           <View style={styles.actions}>
             <QuantityStepper
-              value={displayQty}
+              value={item.quantity}
               disabled={stepperDisabled}
               onIncrement={onIncrement!}
               onDecrement={onDecrement!}

@@ -36,7 +36,7 @@ import { useCategories } from '@/hooks/useCategories';
 import { useGendersWithCounts } from '@/hooks/useGenders';
 import { usePromotions } from '@/hooks/usePromotions';
 import { useProductsInfinite } from '@/hooks/useProducts';
-import { fetchBrands } from '@/services/product.service';
+import { fetchBrandShowcase } from '@/services/product.service';
 import { useUserStore } from '@/store/userStore';
 import {
   cartDisplayQty,
@@ -87,10 +87,21 @@ export default function ShopScreen() {
     isRefetching,
   } = useCategories();
 
-  const { data: brands, isLoading: brandsLoading } = useQuery({
-    queryKey: ['brands'],
-    queryFn: fetchBrands,
+  const { data: brandShowcase, isLoading: brandsLoading } = useQuery({
+    queryKey: ['brand-showcase'],
+    queryFn: fetchBrandShowcase,
   });
+  const brands = useMemo(
+    () => (brandShowcase ?? []).map((b) => b.brand),
+    [brandShowcase]
+  );
+  const brandMeta = useMemo(
+    () =>
+      Object.fromEntries(
+        (brandShowcase ?? []).map((b) => [b.brand, { image: b.image, count: b.count }])
+      ),
+    [brandShowcase]
+  );
 
   const brandProducts = useProductsInfinite({
     brand,
@@ -240,6 +251,7 @@ export default function ShopScreen() {
 
           <BrandBrowseSection
             brands={brands}
+            meta={brandMeta}
             loading={brandsLoading}
             onBrandPress={(name) =>
               router.push(`/(tabs)/shop?brand=${encodeURIComponent(name)}`)

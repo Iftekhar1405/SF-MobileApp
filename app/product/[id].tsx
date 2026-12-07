@@ -31,6 +31,7 @@ import { mediaUrl } from '@/services/api';
 import { cartQtyForProduct } from '@/utils/cartLines';
 import { optionCount } from '@/utils/productOptions';
 import { formatCurrencyINR } from '@/utils/formatCurrency';
+import { SET_LABEL, setPrice } from '@/constants/units';
 
 const W = Dimensions.get('window').width;
 
@@ -131,12 +132,12 @@ export default function ProductDetailScreen() {
           <Text style={styles.sku}>{product.article}</Text>
         ) : null}
         <Text style={styles.price}>
-          {formatCurrencyINR(product.price)}{' '}
-          <Text style={styles.gst}>(Excl. GST)</Text>
+          {formatCurrencyINR(product.price)}
+          <Text style={styles.gst}> / pair (Excl. GST)</Text>
         </Text>
-        {selectedLengths ? (
-          <Text style={styles.meta}>Carton of {selectedLengths}</Text>
-        ) : null}
+        <Text style={styles.meta}>
+          Sold as {SET_LABEL} · {formatCurrencyINR(setPrice(product.price))} per set
+        </Text>
 
         <Text style={styles.section}>Colour</Text>
         <View style={styles.rowWrap}>
@@ -205,7 +206,7 @@ export default function ProductDetailScreen() {
           />
         ) : (
           <QuantityStepper
-            value={qty * (selectedLengths || 1)}
+            value={qty}
             onIncrement={() => {
               const line = cart?.items?.find((it) => {
                 const pid =

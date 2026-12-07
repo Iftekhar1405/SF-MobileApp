@@ -6,7 +6,7 @@ export const MOCK_BANNERS = [
   },
   {
     id: '2',
-    title: 'Bulk savings on cartons',
+    title: 'Bulk savings on sets of 6',
     uri: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800',
   },
 ];

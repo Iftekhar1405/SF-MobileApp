@@ -2,32 +2,40 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/constants/colors';
 import { RADIUS, SPACING } from '@/constants/theme';
 
+/** undefined = all products, true = in stock only, false = out of stock only. */
+export type StockFilter = boolean | undefined;
+
 type Props = {
-  inStockOnly: boolean;
-  onChange: (inStockOnly: boolean) => void;
+  value: StockFilter;
+  onChange: (value: StockFilter) => void;
 };
 
-export function StockSegmentedControl({ inStockOnly, onChange }: Props) {
+const SEGMENTS: { label: string; value: StockFilter }[] = [
+  { label: 'ALL', value: undefined },
+  { label: 'IN STOCK', value: true },
+  { label: 'OUT', value: false },
+];
+
+export function StockSegmentedControl({ value, onChange }: Props) {
   return (
-    <View style={styles.track}>
-      <Pressable
-        onPress={() => onChange(false)}
-        style={({ pressed }) => [
-          styles.segment,
-          !inStockOnly && styles.segmentActive,
-          pressed && styles.segmentPressed,
-        ]}>
-        <Text style={[styles.label, !inStockOnly && styles.labelActive]}>ALL</Text>
-      </Pressable>
-      <Pressable
-        onPress={() => onChange(true)}
-        style={({ pressed }) => [
-          styles.segment,
-          inStockOnly && styles.segmentActive,
-          pressed && styles.segmentPressed,
-        ]}>
-        <Text style={[styles.label, inStockOnly && styles.labelActive]}>IN STOCK</Text>
-      </Pressable>
+    <View style={styles.track} accessibilityRole="radiogroup">
+      {SEGMENTS.map((seg) => {
+        const active = value === seg.value;
+        return (
+          <Pressable
+            key={seg.label}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: active }}
+            onPress={() => onChange(seg.value)}
+            style={({ pressed }) => [
+              styles.segment,
+              active && styles.segmentActive,
+              pressed && styles.segmentPressed,
+            ]}>
+            <Text style={[styles.label, active && styles.labelActive]}>{seg.label}</Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }

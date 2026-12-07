@@ -17,6 +17,7 @@ import {
   cartItemImageUri,
   formatCartItemLine,
 } from '@/utils/productOptions';
+import { formatSets } from '@/constants/units';
 
 export default function OrderDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -77,12 +78,11 @@ export default function OrderDetailScreen() {
                 {p ? formatCartItemLine(p, it) : 'Product'}
               </Text>
               <Text style={styles.meta}>
-                {formatDisplayQty(itemDisplayQty(it))} · {it.quantity} carton
-                {it.quantity === 1 ? '' : 's'}
+                {formatSets(it.quantity)} · {formatDisplayQty(itemDisplayQty(it))}
               </Text>
             </View>
             <Text style={styles.price}>
-              {formatCurrencyINR(it.price * it.quantity)}
+              {formatCurrencyINR(it.price)}
             </Text>
           </View>
         );

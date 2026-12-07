@@ -14,6 +14,8 @@ const DEFAULT_PREVIEW = 12;
 type Props = {
   title?: string;
   brands?: string[];
+  /** Optional photo + product count per brand (keyed by normalized name). */
+  meta?: Record<string, { image?: string; count?: number }>;
   loading?: boolean;
   previewCount?: number;
   showMore?: BrowseShowMoreConfig;
@@ -23,6 +25,7 @@ type Props = {
 export function BrandBrowseSection({
   title = 'Shop by brand',
   brands,
+  meta,
   loading,
   previewCount = DEFAULT_PREVIEW,
   showMore = { mode: 'expand' },
@@ -53,7 +56,13 @@ export function BrandBrowseSection({
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scroll}>
         {displayItems.map((name) => (
-          <BrandCard key={name} name={name} onPress={() => onBrandPress(name)} />
+          <BrandCard
+            key={name}
+            name={name}
+            image={meta?.[name]?.image}
+            count={meta?.[name]?.count}
+            onPress={() => onBrandPress(name)}
+          />
         ))}
       </ScrollView>
     </BrowseSectionLayout>

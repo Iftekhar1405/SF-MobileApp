@@ -243,10 +243,7 @@ export default function CategoryScreen() {
       {showCategoryChips ? <View style={styles.filterDivider} /> : null}
 
       <View style={styles.filterBar}>
-        <StockSegmentedControl
-          inStockOnly={inStockOnly === true}
-          onChange={(on) => setInStockOnly(on ? true : undefined)}
-        />
+        <StockSegmentedControl value={inStockOnly} onChange={setInStockOnly} />
         <Pressable
           onPress={() => setSortMenuOpen(true)}
           style={({ pressed }) => [

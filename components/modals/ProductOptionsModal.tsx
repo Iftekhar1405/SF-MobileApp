@@ -20,6 +20,7 @@ import { formatCurrencyINR } from '@/utils/formatCurrency';
 import { useAddToCart, useUpdateCartItem, useRemoveCartItem } from '@/hooks/useCart';
 import { Image } from 'expo-image';
 import { mediaUrl } from '@/services/api';
+import { SET_LABEL, setPrice } from '@/constants/units';
 
 export type ProductOptionsModalProps = {
   product: Product | null;
@@ -174,7 +175,7 @@ export const ProductOptionsModal = forwardRef<
                     </Text>
                     <Text style={styles.sku}>{row.sku}</Text>
                     <Text style={styles.price}>
-                      {formatCurrencyINR(product.price)} · Carton of {row.lengths}
+                      {formatCurrencyINR(product.price)}/pair · {SET_LABEL} = {formatCurrencyINR(setPrice(product.price))}
                     </Text>
                   </View>
                   {qty <= 0 ? (
@@ -197,7 +198,7 @@ export const ProductOptionsModal = forwardRef<
                     />
                   ) : (
                     <QuantityStepper
-                      value={qty * row.lengths}
+                      value={qty}
                       disabled={
                         (updMut.isPending &&
                           updMut.variables?.itemId === lineId) ||

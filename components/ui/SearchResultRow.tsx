@@ -70,6 +70,7 @@ export function SearchResultRow({
                   minimumFractionDigits: 0,
                   maximumFractionDigits: 2,
                 })}
+                <Text style={{ fontWeight: '500', fontSize: 11, color: '#6b7280' }}> /pair</Text>
               </Text>
             ) : null}
           </View>
