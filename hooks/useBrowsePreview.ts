@@ -9,6 +9,7 @@ export function useBrowsePreview<T>(
   const [expanded, setExpanded] = useState(false);
 
   const displayItems = useMemo(() => {
+    if (showMore.mode === 'all') return items;
     if (showMore.mode === 'navigate') {
       return items.slice(0, previewCount);
     }

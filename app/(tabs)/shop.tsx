@@ -44,7 +44,6 @@ import {
   cartQtyForProduct,
 } from '@/utils/cartLines';
 import { normalizeBrand } from '@/utils/brand';
-import { categoryDiscoverHref } from '@/utils/categoryBrowse';
 import { expandProductOptions } from '@/utils/productOptions';
 
 export default function ShopScreen() {
@@ -228,16 +227,12 @@ export default function ShopScreen() {
             title="Shop By Category"
             categories={categories}
             loading={isLoading}
-            previewCount={9}
             onCategoryPress={(category) =>
               router.push(
                 `/category/${encodeURIComponent(category)}` as `/category/${string}`
               )
             }
-            showMore={{
-              mode: 'navigate',
-              onNavigate: () => router.push(categoryDiscoverHref()),
-            }}
+            showMore={{ mode: 'all' }}
           />
 
           <View style={styles.section}>

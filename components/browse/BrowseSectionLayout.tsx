@@ -6,7 +6,9 @@ import { ShowMoreButton } from './ShowMoreButton';
 
 export type BrowseShowMoreConfig =
   | { mode: 'expand' }
-  | { mode: 'navigate'; onNavigate: () => void };
+  | { mode: 'navigate'; onNavigate: () => void }
+  /** Render every item with no "show more" control. */
+  | { mode: 'all' };
 
 type Props = {
   title: string;
@@ -31,13 +33,16 @@ export function BrowseSectionLayout({
 }: Props) {
   const hasMore = totalCount > previewCount;
   const isNavigate = showMore.mode === 'navigate';
-  const showButton = isNavigate
-    ? totalCount > 0
-    : hasMore && !expanded;
+  const showButton =
+    showMore.mode === 'all'
+      ? false
+      : isNavigate
+        ? totalCount > 0
+        : hasMore && !expanded;
 
   const handleShowMore = () => {
     if (showMore.mode === 'navigate') showMore.onNavigate();
-    else onExpand();
+    else if (showMore.mode === 'expand') onExpand();
   };
 
   return (
